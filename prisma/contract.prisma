@@ -1,23 +1,11 @@
 // use prisma-next
 type ArtistsSongs {
-  soundcloud ArtistsSongsSoundcloud[]
-  tracker    ArtistsSongsTracker[]
-  deezer     ArtistsSongsDeezer[]
+  soundcloud ArtistsSongEntry[]
+  tracker    ArtistsSongEntry[]
+  deezer     ArtistsSongEntry[]
 }
 
-type ArtistsSongsSoundcloud {
-  answer String
-  link   String
-  offset Int?
-}
-
-type ArtistsSongsTracker {
-  answer String
-  link   String
-  offset Int?
-}
-
-type ArtistsSongsDeezer {
+type ArtistsSongEntry {
   answer String
   link   String
   offset Int?

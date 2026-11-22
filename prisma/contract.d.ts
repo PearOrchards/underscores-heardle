@@ -25,41 +25,21 @@ export type ProfileHash =
 export type CodecTypes = MongoCodecTypes;
 
 export type ArtistsSongsOutput = {
-  readonly soundcloud: ReadonlyArray<ArtistsSongsSoundcloudOutput>;
-  readonly tracker: ReadonlyArray<ArtistsSongsTrackerOutput>;
-  readonly deezer: ReadonlyArray<ArtistsSongsDeezerOutput>;
+  readonly soundcloud: ReadonlyArray<ArtistsSongEntryOutput>;
+  readonly tracker: ReadonlyArray<ArtistsSongEntryOutput>;
+  readonly deezer: ReadonlyArray<ArtistsSongEntryOutput>;
 };
 export type ArtistsSongsInput = {
-  readonly soundcloud: ReadonlyArray<ArtistsSongsSoundcloudInput>;
-  readonly tracker: ReadonlyArray<ArtistsSongsTrackerInput>;
-  readonly deezer: ReadonlyArray<ArtistsSongsDeezerInput>;
+  readonly soundcloud: ReadonlyArray<ArtistsSongEntryInput>;
+  readonly tracker: ReadonlyArray<ArtistsSongEntryInput>;
+  readonly deezer: ReadonlyArray<ArtistsSongEntryInput>;
 };
-export type ArtistsSongsSoundcloudOutput = {
+export type ArtistsSongEntryOutput = {
   readonly answer: CodecTypes['mongo/string@1']['output'];
   readonly link: CodecTypes['mongo/string@1']['output'];
   readonly offset: CodecTypes['mongo/int32@1']['output'] | null;
 };
-export type ArtistsSongsSoundcloudInput = {
-  readonly answer: CodecTypes['mongo/string@1']['input'];
-  readonly link: CodecTypes['mongo/string@1']['input'];
-  readonly offset: CodecTypes['mongo/int32@1']['input'] | null;
-};
-export type ArtistsSongsTrackerOutput = {
-  readonly answer: CodecTypes['mongo/string@1']['output'];
-  readonly link: CodecTypes['mongo/string@1']['output'];
-  readonly offset: CodecTypes['mongo/int32@1']['output'] | null;
-};
-export type ArtistsSongsTrackerInput = {
-  readonly answer: CodecTypes['mongo/string@1']['input'];
-  readonly link: CodecTypes['mongo/string@1']['input'];
-  readonly offset: CodecTypes['mongo/int32@1']['input'] | null;
-};
-export type ArtistsSongsDeezerOutput = {
-  readonly answer: CodecTypes['mongo/string@1']['output'];
-  readonly link: CodecTypes['mongo/string@1']['output'];
-  readonly offset: CodecTypes['mongo/int32@1']['output'] | null;
-};
-export type ArtistsSongsDeezerInput = {
+export type ArtistsSongEntryInput = {
   readonly answer: CodecTypes['mongo/string@1']['input'];
   readonly link: CodecTypes['mongo/string@1']['input'];
   readonly offset: CodecTypes['mongo/int32@1']['input'] | null;
@@ -922,63 +902,22 @@ type ContractBase = Omit<
             readonly fields: {
               readonly soundcloud: {
                 readonly nullable: false;
-                readonly type: {
-                  readonly kind: 'valueObject';
-                  readonly name: 'ArtistsSongsSoundcloud';
-                };
+                readonly type: { readonly kind: 'valueObject'; readonly name: 'ArtistsSongEntry' };
                 readonly many: true;
               };
               readonly tracker: {
                 readonly nullable: false;
-                readonly type: {
-                  readonly kind: 'valueObject';
-                  readonly name: 'ArtistsSongsTracker';
-                };
+                readonly type: { readonly kind: 'valueObject'; readonly name: 'ArtistsSongEntry' };
                 readonly many: true;
               };
               readonly deezer: {
                 readonly nullable: false;
-                readonly type: {
-                  readonly kind: 'valueObject';
-                  readonly name: 'ArtistsSongsDeezer';
-                };
+                readonly type: { readonly kind: 'valueObject'; readonly name: 'ArtistsSongEntry' };
                 readonly many: true;
               };
             };
           };
-          readonly ArtistsSongsSoundcloud: {
-            readonly fields: {
-              readonly answer: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
-              };
-              readonly link: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
-              };
-              readonly offset: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
-              };
-            };
-          };
-          readonly ArtistsSongsTracker: {
-            readonly fields: {
-              readonly answer: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
-              };
-              readonly link: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
-              };
-              readonly offset: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
-              };
-            };
-          };
-          readonly ArtistsSongsDeezer: {
+          readonly ArtistsSongEntry: {
             readonly fields: {
               readonly answer: {
                 readonly nullable: false;
@@ -1017,54 +956,22 @@ type ContractBase = Omit<
       readonly fields: {
         readonly soundcloud: {
           readonly nullable: false;
-          readonly type: { readonly kind: 'valueObject'; readonly name: 'ArtistsSongsSoundcloud' };
+          readonly type: { readonly kind: 'valueObject'; readonly name: 'ArtistsSongEntry' };
           readonly many: true;
         };
         readonly tracker: {
           readonly nullable: false;
-          readonly type: { readonly kind: 'valueObject'; readonly name: 'ArtistsSongsTracker' };
+          readonly type: { readonly kind: 'valueObject'; readonly name: 'ArtistsSongEntry' };
           readonly many: true;
         };
         readonly deezer: {
           readonly nullable: false;
-          readonly type: { readonly kind: 'valueObject'; readonly name: 'ArtistsSongsDeezer' };
+          readonly type: { readonly kind: 'valueObject'; readonly name: 'ArtistsSongEntry' };
           readonly many: true;
         };
       };
     };
-    readonly ArtistsSongsSoundcloud: {
-      readonly fields: {
-        readonly answer: {
-          readonly nullable: false;
-          readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
-        };
-        readonly link: {
-          readonly nullable: false;
-          readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
-        };
-        readonly offset: {
-          readonly nullable: true;
-          readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
-        };
-      };
-    };
-    readonly ArtistsSongsTracker: {
-      readonly fields: {
-        readonly answer: {
-          readonly nullable: false;
-          readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
-        };
-        readonly link: {
-          readonly nullable: false;
-          readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/string@1' };
-        };
-        readonly offset: {
-          readonly nullable: true;
-          readonly type: { readonly kind: 'scalar'; readonly codecId: 'mongo/int32@1' };
-        };
-      };
-    };
-    readonly ArtistsSongsDeezer: {
+    readonly ArtistsSongEntry: {
       readonly fields: {
         readonly answer: {
           readonly nullable: false;

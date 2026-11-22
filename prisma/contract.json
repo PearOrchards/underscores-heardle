@@ -652,6 +652,31 @@
           }
         },
         "valueObjects": {
+          "ArtistsSongEntry": {
+            "fields": {
+              "answer": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "link": {
+                "nullable": false,
+                "type": {
+                  "codecId": "mongo/string@1",
+                  "kind": "scalar"
+                }
+              },
+              "offset": {
+                "nullable": true,
+                "type": {
+                  "codecId": "mongo/int32@1",
+                  "kind": "scalar"
+                }
+              }
+            }
+          },
           "ArtistsSongs": {
             "fields": {
               "deezer": {
@@ -659,7 +684,7 @@
                 "nullable": false,
                 "type": {
                   "kind": "valueObject",
-                  "name": "ArtistsSongsDeezer"
+                  "name": "ArtistsSongEntry"
                 }
               },
               "soundcloud": {
@@ -667,7 +692,7 @@
                 "nullable": false,
                 "type": {
                   "kind": "valueObject",
-                  "name": "ArtistsSongsSoundcloud"
+                  "name": "ArtistsSongEntry"
                 }
               },
               "tracker": {
@@ -675,82 +700,7 @@
                 "nullable": false,
                 "type": {
                   "kind": "valueObject",
-                  "name": "ArtistsSongsTracker"
-                }
-              }
-            }
-          },
-          "ArtistsSongsDeezer": {
-            "fields": {
-              "answer": {
-                "nullable": false,
-                "type": {
-                  "codecId": "mongo/string@1",
-                  "kind": "scalar"
-                }
-              },
-              "link": {
-                "nullable": false,
-                "type": {
-                  "codecId": "mongo/string@1",
-                  "kind": "scalar"
-                }
-              },
-              "offset": {
-                "nullable": true,
-                "type": {
-                  "codecId": "mongo/int32@1",
-                  "kind": "scalar"
-                }
-              }
-            }
-          },
-          "ArtistsSongsSoundcloud": {
-            "fields": {
-              "answer": {
-                "nullable": false,
-                "type": {
-                  "codecId": "mongo/string@1",
-                  "kind": "scalar"
-                }
-              },
-              "link": {
-                "nullable": false,
-                "type": {
-                  "codecId": "mongo/string@1",
-                  "kind": "scalar"
-                }
-              },
-              "offset": {
-                "nullable": true,
-                "type": {
-                  "codecId": "mongo/int32@1",
-                  "kind": "scalar"
-                }
-              }
-            }
-          },
-          "ArtistsSongsTracker": {
-            "fields": {
-              "answer": {
-                "nullable": false,
-                "type": {
-                  "codecId": "mongo/string@1",
-                  "kind": "scalar"
-                }
-              },
-              "link": {
-                "nullable": false,
-                "type": {
-                  "codecId": "mongo/string@1",
-                  "kind": "scalar"
-                }
-              },
-              "offset": {
-                "nullable": true,
-                "type": {
-                  "codecId": "mongo/int32@1",
-                  "kind": "scalar"
+                  "name": "ArtistsSongEntry"
                 }
               }
             }
