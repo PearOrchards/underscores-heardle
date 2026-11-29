@@ -18,6 +18,7 @@ const Z_SongList = z.array(z.object({
 })).readonly()
 
 const Z_EditableArtist = z.object({
+  _id: z.string(),
   colour: z.string(),
   displayName: z.string(),
   slug: z.string(),
@@ -37,11 +38,13 @@ function parseSongList(formData: FormData, source: string) {
   const links = formData.getAll(`${source}.link`);
   const offsets = formData.getAll(`${source}.offset`);
 
-  return answers.map((answer, i) => ({
+  const ans =  answers.map((answer, i) => ({
     answer: answer,
     link: links[i],
     offset: offsets[i],
   }));
+
+  return ans;
 }
 
 export async function updateSongList(prevState: T_EditFormState, formData: FormData): Promise<T_EditFormState> {
@@ -53,8 +56,10 @@ export async function updateSongList(prevState: T_EditFormState, formData: FormD
   const colour = formData.get("colour");
   const displayName = formData.get("displayName");
   const slug = formData.get("slug");
+  const _id = formData.get("_id");
 
   const rawData = {
+    _id,
     colour,
     displayName,
     slug,
@@ -70,9 +75,11 @@ export async function updateSongList(prevState: T_EditFormState, formData: FormD
     }
   }
 
-  const artist = await db.orm.artists.where({ slug: validatedData.data.slug }).first();
+  const artist = await db.orm.artists.where({ _id: validatedData.data._id }).first();
   if (!artist) return { message: "Artist not found" };
   if (session.user.id !== artist.createdById) forbidden();
+
+
 
   return { message: "Saved" }
 }

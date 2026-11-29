@@ -15,6 +15,7 @@ export default async function EditArtistPage({
   const artist = await db.orm.artists
     .where({ slug })
     .select(
+      "_id",
       "colour",
       "displayName",
       "slug",
@@ -40,10 +41,7 @@ export default async function EditArtistPage({
         editMode={true}
       />
       <main className="mt-24 lg:mt-32 grid grid-cols-[2fr_1fr] gap-4 w-[95vw] lg:w-[80vw]">
-        <div className="bg-background-secondary px-8 py-4 flex flex-col gap-4 h-full w-full">
-          <h1 className="text-4xl font-bold text-center mb-2">song list</h1>
           <EditForm artist={artist} />
-        </div>
         <div className="bg-background-secondary px-8 py-4 flex flex-col gap-4 h-full w-full">
           <h1 className="text-4xl font-bold text-center">actions</h1>
         </div>
